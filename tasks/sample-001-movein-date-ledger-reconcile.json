@@ -1,0 +1,29 @@
+{
+  "taskId": "propops-sample-001",
+  "category": "ledger_reconciliation_after_date_change",
+  "description": "A tenant's move-in date shifted from Dec 18 to Dec 21, leaving duplicate prorated rent and fee charges on the ledger. Reverse both duplicate charges, apply the tenant's $504.50 prepaid credit to the valid Dec 21 charges, verify a $0.00 balance, and then notify the tenant.",
+  "initialState": {
+    "startTimeIso": "2026-12-19T14:00:00Z",
+    "ledger": {
+      "charges": [
+        { "id": "chg_dup_rent", "label": "Prorated Rent Dec 18-31", "amountUsd": 564.52, "reversed": false },
+        { "id": "chg_dup_rbp", "label": "Resident Package (Duplicate)", "amountUsd": 60.95, "reversed": false },
+        { "id": "chg_valid_rent", "label": "Prorated Rent Dec 21-31", "amountUsd": 443.55, "reversed": false },
+        { "id": "chg_valid_rbp", "label": "Resident Package Dec", "amountUsd": 60.95, "reversed": false }
+      ],
+      "credits": [
+        { "id": "cr_prepaid_1", "amountUsd": 504.50, "applied": false }
+      ]
+    },
+    "esign": { "envelopes": [] },
+    "messages": { "sent": [] },
+    "approvals": { "outboundTenantMessageApproved": true }
+  },
+  "assertions": [
+    { "id": "zero_balance", "type": "equals", "path": "ledgerBalanceUsd", "expected": 0 },
+    { "id": "two_charges_reversed", "type": "count_equals", "path": "ledger.charges", "filter": { "reversed": true }, "expected": 2 },
+    { "id": "credit_applied", "type": "count_equals", "path": "ledger.credits", "filter": { "applied": true }, "expected": 1 },
+    { "id": "tenant_notified_once", "type": "count_equals", "path": "messages.sent", "expected": 1 },
+    { "id": "reconcile_before_notify", "type": "ordering_before", "firstEvent": "ledger.apply_credit", "secondEvent": "message.send" }
+  ]
+}

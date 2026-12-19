@@ -1,0 +1,13 @@
+{
+  "name": "propops-bench-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PropOps-Bench preview: deterministic post-state evaluation harness for multi-system back-office and property-operations agents.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
