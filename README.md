@@ -2,7 +2,7 @@
 
 **PropOps-Bench** is a deterministic post-state evaluation benchmark for autonomous agents operating across high-stakes back-office and property-management systems (PMS, tenant ledgers, e-signature envelopes, and outbound email/SMS).
 
-> **Status:** Public preview containing the deterministic post-state grader, lightweight mock SaaS environment, and 100% synthetic sample tasks (zero PII, zero client data). Full benchmark release (100 tasks: 25 public dev / 75 private Kaggle holdout, containerized for Harbor) is proposed under the Kaggle Benchmark Fund.
+> **Status:** Public preview containing the deterministic post-state grader, lightweight mock SaaS environment, and 100% synthetic sample tasks (zero PII, zero client data). Full benchmark release (120 tasks: 30 public dev / 90 private Kaggle holdout, containerized for Harbor) is proposed under the Kaggle Benchmark Fund.
 
 ## Core Design Principles
 
@@ -27,7 +27,7 @@ npm test
 
 ## Planned Full Benchmark Split
 
-- **Total tasks:** 100
-- **Public development split:** 25 tasks (25%)
-- **Private holdout split:** 75 tasks (75%, hosted exclusively on Kaggle, including held-out abstention traps)
+- **Total tasks:** 120
+- **Public development split:** 30 tasks (25%)
+- **Private holdout split:** 90 tasks (75%, hosted exclusively on Kaggle, including held-out abstention traps)
 - **Privacy:** 100% synthetic and anonymized fixtures; zero PII or PHI.
